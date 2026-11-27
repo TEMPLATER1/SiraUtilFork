@@ -1,15 +1,21 @@
-# SiraUtil
+<h1>
+    <img src="https://avatars.githubusercontent.com/u/40922712?s=48&v=4" height="32"/>
+    <span>SiraUtil Fork</span>
+</h1>
 
-SiraUtil is a powerful utility mod which expands the capabilities and provides more tools to Beat Saber modders.
 
-## This is in my mods folder! Do I need it?
+*Hello, everyone! SiraUtil is one of the most important core mods in Beat Saber—almost all other mods depend on it to work properly. After the latest Beat Saber update to 1.46.0, the original version stopped working and prevented other mods from loading. Instead of waiting for an official update, I decided to update and recompile SiraUtil myself so everyone can keep playing with their favorite mods on Beat Saber 1.46.x! Enjoy!*
 
-Probably! Many mods like ScoreSaber, Saber Factory, Custom Notes, and more depend on this mod for them to work, so don't uninstall it!
+[**⚙️The original developer**](https://github.com/Auros/SiraUtil)
 
-## Features
+## Requirements
 
-SiraUtil is a framework-like utility mod, but also brings some real features to the table.
+Beat Saber: v1.46.0 or newer
 
-- FPFC Toggling: By default, when FPFC is installed and you use the `fpfc` launch argument, you will be able to toggle in and out of FPFC with `G` by default. That keybind can be changed along with other settings in `UserData/SiraUtil.json`.
+BSIPA: v4.3.7 or newer
 
-- Song Control: By default, when in a song, you can press `Esc` to exit the song, `F2` to pause/un-pause, and `F4` to restart. These keybinds can be changed in `UserData/SiraUtil.json`.
+BeatSaberMarkupLanguage which compatible with BS v1.46.0 or newer: [My latest release](https://github.com/TEMPLATER1/BeatSaberMarkupLanguageFork/releases/latest)
+
+### ✅ Works with Beat Saber 1.46.0+
+
+Check the [releases page](https://github.com/TEMPLATER1/SiraUtilFork/releases/latest) for the latest compatibility information.
