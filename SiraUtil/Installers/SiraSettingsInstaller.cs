@@ -16,18 +16,18 @@ namespace SiraUtil.Installers
 
         public override void InstallBindings()
         {
-            Container.BindInstance(_config.FPFCToggle).AsSingle();
-            Container.BindInstance(_config.SongControl).AsSingle();
+            Container.BindInstance(_config.FPFCToggle).AsCached();
+            Container.BindInstance(_config.SongControl).AsCached();
 
             string[] args = Environment.GetCommandLineArgs();
             if (args.Any(a => a.Equals(FPFCToggle.EnableArgument, StringComparison.OrdinalIgnoreCase)) && !args.Any(a => a.Equals(FPFCToggle.DisableArgument, StringComparison.OrdinalIgnoreCase)))
             {
-                Container.BindInterfacesTo<FPFCSettingsController>().AsSingle();
-                Container.BindInterfacesTo<FPFCAffinityDaemon>().AsSingle().NonLazy();
+                Container.BindInterfacesTo<FPFCSettingsController>().AsCached();
+                Container.BindInterfacesTo<FPFCAffinityDaemon>().AsCached().NonLazy();
             }
             else
             {
-                Container.Bind<IFPFCSettings>().To<NoFPFCSettings>().AsSingle();
+                Container.Bind<IFPFCSettings>().To<NoFPFCSettings>().AsCached();
             }
         }
     }

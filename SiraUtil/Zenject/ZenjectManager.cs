@@ -114,7 +114,7 @@ namespace SiraUtil.Zenject
 
                         // AsyncSceneContext.InstallInstallers takes care of injecting the behaviour
                         AsyncInstaller asyncInstaller = (AsyncInstaller)asyncSceneContext.gameObject.AddComponent(set.InstallerType);
-                        asyncSceneContext._asyncInstallers.Add(asyncInstaller);
+                        asyncSceneContext._registry.AddInstaller(asyncInstaller);
                     }
                 }
             }

@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Zenject;
+using System.Linq;
 
 namespace SiraUtil.Zenject.Harmony
 {
@@ -55,9 +56,9 @@ namespace SiraUtil.Zenject.Harmony
                 installerBindings.Add(installerPrefab.GetType());
             }
 
-            if (__instance is AsyncSceneContext asyncSceneContext)
+            if (__instance is AsyncSceneContext asyncSceneContext && asyncSceneContext._registry != null)
             {
-                foreach (AsyncInstaller? asyncInstaller in asyncSceneContext._asyncInstallers)
+                foreach (AsyncInstaller asyncInstaller in asyncSceneContext._registry.installers.OfType<AsyncInstaller>())
                 {
                     installerBindings.Add(asyncInstaller.GetType());
                 }
@@ -109,12 +110,30 @@ namespace SiraUtil.Zenject.Harmony
                 installerBindings.Add(installerPrefab.GetType());
             }
 
-            foreach (AsyncInstaller asyncInstaller in __instance._asyncInstallers)
+            if (__instance._registry != null)
             {
-                installerBindings.Add(asyncInstaller.GetType());
+                foreach (AsyncInstaller asyncInstaller in __instance._registry.installers.OfType<AsyncInstaller>())
+                {
+                    installerBindings.Add(asyncInstaller.GetType());
+                }
             }
 
             AsyncSceneContextInstallersLoading?.Invoke(__instance, installerBindings);
+        }
+    }
+
+    [HarmonyPatch(typeof(ScopeConcreteIdArgConditionCopyNonLazyBinder), nameof(ScopeConcreteIdArgConditionCopyNonLazyBinder.AsSingle))]
+    internal class DisposableAsSinglePatch
+    {
+        [HarmonyPrefix]
+        internal static bool Prefix(ScopeConcreteIdArgConditionCopyNonLazyBinder __instance, ref ConcreteIdArgConditionCopyNonLazyBinder __result)
+        {
+            if (__instance.BindInfo.ContractTypes.Contains(typeof(IDisposable)))
+            {
+                __result = __instance.AsCached();
+                return false;
+            }
+            return true;
         }
     }
 }

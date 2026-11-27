@@ -9,10 +9,10 @@ namespace SiraUtil.Installers
     {
         public override void InstallBindings()
         {
-            Container.BindInterfacesTo<FPFCFixDaemon>().AsSingle();
-            Container.BindInterfacesTo<InputSpoofFPFCListener>().AsSingle();
-            Container.BindInterfacesTo<FinishEventDispatcher>().AsSingle();
-            Container.Bind<SubmissionDataContainer>().AsSingle();
+            Container.BindInterfacesTo<FPFCFixDaemon>().AsCached();
+            Container.BindInterfacesTo<InputSpoofFPFCListener>().AsCached();
+            Container.BindInterfacesTo<FinishEventDispatcher>().AsCached();
+            Container.Bind<SubmissionDataContainer>().AsCached();
         }
     }
 }
